@@ -1,52 +1,38 @@
 import java.util.Scanner;
-
 public class HillCipher {
-   static int[][] key = new int[][]{{3, 3}, {2, 5}};
-   static int[][] inverseKey = new int[][]{{15, 17}, {20, 9}};
-
-   public HillCipher() {
-   }
-
-   public static String encrypt(String var0) {
-      var0 = var0.toUpperCase().replaceAll("[^A-Z]", "");
-      if (var0.length() % 2 != 0) {
-         var0 = var0 + "X";
-      }
-
-      StringBuilder var1 = new StringBuilder();
-
-      for(int var2 = 0; var2 < var0.length(); var2 += 2) {
-         int var3 = var0.charAt(var2) - 65;
-         int var4 = var0.charAt(var2 + 1) - 65;
-         int var5 = (key[0][0] * var3 + key[0][1] * var4) % 26;
-         int var6 = (key[1][0] * var3 + key[1][1] * var4) % 26;
-         var1.append((char)(var5 + 65)).append((char)(var6 + 65));
-      }
-
-      return var1.toString();
-   }
-
-   public static String decrypt(String var0) {
-      StringBuilder var1 = new StringBuilder();
-
-      for(int var2 = 0; var2 < var0.length(); var2 += 2) {
-         int var3 = var0.charAt(var2) - 65;
-         int var4 = var0.charAt(var2 + 1) - 65;
-         int var5 = (inverseKey[0][0] * var3 + inverseKey[0][1] * var4) % 26;
-         int var6 = (inverseKey[1][0] * var3 + inverseKey[1][1] * var4) % 26;
-         var1.append((char)(var5 + 65)).append((char)(var6 + 65));
-      }
-
-      return var1.toString();
-   }
-
-   public static void main(String[] var0) {
-      Scanner var1 = new Scanner(System.in);
-      System.out.print("Enter message: ");
-      String var2 = var1.nextLine();
-      String var3 = encrypt(var2);
-      System.out.println("Encrypted: " + var3);
-      System.out.println("Decrypted: " + decrypt(var3));
-      var1.close();
-   }
+static int[][] key = {{3, 3}, {2, 5}};
+static int[][] inverseKey = {{15, 17}, {20, 9}}; // modulo 26 inverse
+public static String encrypt(String msg) {
+msg = msg.toUpperCase().replaceAll("[^A-Z]", "");
+if (msg.length() % 2 != 0) msg += "X";
+StringBuilder cipher = new StringBuilder();
+for (int i = 0; i < msg.length(); i += 2) {
+int x1 = msg.charAt(i) - 'A';
+int x2 = msg.charAt(i+1) - 'A';
+int y1 = (key[0][0]*x1 + key[0][1]*x2) % 26;
+int y2 = (key[1][0]*x1 + key[1][1]*x2) % 26;
+cipher.append((char)(y1 + 'A')).append((char)(y2 + 'A'));
+}
+return cipher.toString();
+}
+public static String decrypt(String msg) {
+StringBuilder plain = new StringBuilder();
+for (int i = 0; i < msg.length(); i += 2) {
+int x1 = msg.charAt(i) - 'A';
+int x2 = msg.charAt(i+1) - 'A';
+int y1 = (inverseKey[0][0]*x1 + inverseKey[0][1]*x2) % 26;
+int y2 = (inverseKey[1][0]*x1 + inverseKey[1][1]*x2) % 26;
+plain.append((char)(y1 + 'A')).append((char)(y2 + 'A'));
+}
+return plain.toString();
+}
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+System.out.print("Enter message: ");
+String msg = sc.nextLine();
+String encrypted = encrypt(msg);
+System.out.println("Encrypted: " + encrypted);
+System.out.println("Decrypted: " + decrypt(encrypted));
+sc.close();
+}
 }
